@@ -665,6 +665,7 @@
     <a class="tab-pill" href="#controls">Controls &amp; Tilt</a>
     <a class="tab-pill" href="#wifi">Wi-Fi &amp; Local</a>
     <a class="tab-pill" href="#pages">Pages Tour</a>
+    <a class="tab-pill" href="#options-menu">Options Menu</a>
     <a class="tab-pill" href="#compass">Compass &amp; Nav</a>
     <a class="tab-pill" href="#walk">GetMeBack &amp; Walk</a>
     <a class="tab-pill" href="#emojis">Emojis &amp; Beacons</a>
@@ -690,6 +691,7 @@
       <a class="index-link" href="#controls"><span class="index-num" style="background:#339af0;">2</span>Buttons, Chords &amp; Tilt</a>
       <a class="index-link" href="#wifi"><span class="index-num" style="background:#15aabf;">3</span>Wi-Fi &amp; Local Network</a>
       <a class="index-link" href="#pages"><span class="index-num" style="background:#40c057;">4</span>Every Screen &amp; Sensor</a>
+      <a class="index-link" href="#options-menu"><span class="index-num" style="background:#20c997;">★</span>All 22 Options &amp; BDI</a>
       <a class="index-link" href="#compass"><span class="index-num" style="background:#fab005;">5</span>Compass &amp; Calibration</a>
       <a class="index-link" href="#walk"><span class="index-num" style="background:#fd7e14;">6</span>GetMeBack &amp; Walk Plotter</a>
       <a class="index-link" href="#emojis"><span class="index-num" style="background:#ff6b6b;">7</span>Emojis &amp; Beacon Map</a>
@@ -887,6 +889,56 @@
         <h3>🌡️ Temp/Hum &amp; Barometer (PSI)</h3>
         <p><strong>Plug-and-Play!</strong> Hidden by default on Evan's BMO — these pages and options <em>magically appear</em> when you plug a sensor into the side Cereal Port!</p>
       </div>
+    </div>
+  </section>
+
+
+  <!-- Complete Options Menu Reference -->
+  <section class="manual-sec highlight-teal" id="options-menu" data-keywords="options menu flip screen 180 match 180 invert buttons bdi alert baro sensor temp hum gps wifi sleep timer sleep now dock mode local dash info pause messages sensors in sleep plot time react to env weather face page msg wake shake wake tilt scroll shake exit save exit">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:linear-gradient(135deg,#20c997,#0ca678);">⚙️</div>
+      <div>
+        <h2>Complete Options Menu Guide (All 22 Settings)</h2>
+        <p class="sec-sub">Every single setting inside BMO's Options Menu — tap Right to move, Left to toggle/select, and hold to Save</p>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-top:0;">
+      <strong>⚠️ What Is the BDI Alert? (Baro / GPS Discrepancy)</strong><br>
+      The <strong>BDI Alert</strong> compares your <strong>barometric altitude</strong> against your <strong>GPS altitude</strong> using <code>(baroAltFt − gpsAltFt) / 200</code> to catch rapid air-pressure drops (often a sign of incoming weather fronts). It triggers a corner badge at <strong><code>&gt; 0.40</code></strong> (<code>!</code>), <strong><code>&gt; 0.80</code></strong> (<code>!!</code>), or <strong><code>&gt; 1.00</code></strong> (<code>!!!</code>), and stays active for up to <strong>6 hours</strong> unless you dismiss it with <strong><code>Clear BDI Alert</code></strong>.<br>
+      <strong>Important:</strong> BDI Alerts <strong>only work when a barometer sensor is plugged into the Cereal Port</strong> (and GPS has a valid lock)! Without a barometer attached, no new BDI alerts will trigger.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:26%;">Option Name</th><th style="width:20%;">Values / Behavior</th><th>What It Does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Flip Screen 180</strong></td><td><span class="pill">ON / OFF</span></td><td>Rotates the OLED display 180° upside down — handy for flipping how you hold or mount BMO.</td></tr>
+          <tr><td><strong>Clear BDI Alert</strong></td><td><span class="pill yellow">Action (&gt;)</span></td><td>Dismisses an active BDI alert (<code>!</code> / <code>!!</code> / <code>!!!</code>) before the 6-hour auto-clear. Only triggers when a barometer is plugged into the Cereal Port (with a valid GPS lock).</td></tr>
+          <tr><td><strong>Temp/Hum Sensor</strong></td><td><span class="pill purple">Plug-in Only</span></td><td>Appears automatically only when a temp/humidity sensor is detected in the Cereal Port. Turns the sensor &amp; page ON/OFF.</td></tr>
+          <tr><td><strong>Baro Sensor</strong></td><td><span class="pill purple">Plug-in Only</span></td><td>Appears automatically only when a barometer is detected in the Cereal Port. Enables the PSI page and BDI storm alerts.</td></tr>
+          <tr><td><strong>GPS Sensor</strong></td><td><span class="pill">ON / OFF</span></td><td>Turns the built-in GPS receiver ON/OFF. Turning it OFF saves battery and hides GPS, Speedometer, Nav, GetMeBack &amp; Beacon pages.</td></tr>
+          <tr><td><strong>WiFi On</strong></td><td><span class="pill">ON / OFF</span></td><td>Toggles the Wi-Fi radio ON/OFF to save battery or disconnect from networks.</td></tr>
+          <tr><td><strong>Sleep Timer</strong></td><td><span class="pill blue">0–240 min</span></td><td>Auto-sleep timeout after no button/tilt activity: <strong>Off (0), 3, 5, 10, 20, 30, 60, 120, or 240 min</strong>.</td></tr>
+          <tr><td><strong>Sleep Now</strong></td><td><span class="pill yellow">Action (&gt;)</span></td><td>Immediately puts BMO to sleep right away to save battery.</td></tr>
+          <tr><td><strong>Dock Mode</strong></td><td><span class="pill">ON / OFF</span></td><td>Battery-saver charging cycle for leaving BMO plugged in: caps charging at <strong>90%</strong> and lets the battery discharge down to <strong>17%</strong> before recharging (normal mode cycles <strong>95% → 85%</strong>). Auto-enables after <strong>4 days</strong> continuously on USB-C.</td></tr>
+          <tr><td><strong>WiFi Networks</strong></td><td><span class="pill yellow">Submenu (&gt;)</span></td><td>Opens the saved Wi-Fi list so you can switch networks or re-launch the <code>WildernessSense-Setup</code> portal.</td></tr>
+          <tr><td><strong>Local Dash Info</strong></td><td><span class="pill yellow">Info Screen (&gt;)</span></td><td>Shows live <strong>Status</strong>, <strong>IP Address</strong>, <strong><code>http://bmo.local</code></strong>, and <strong>Last Connected</strong> time when offline — no Serial Monitor needed!</td></tr>
+          <tr><td><strong>Pause Messages</strong></td><td><span class="pill">ON / OFF</span></td><td>Temporarily pauses incoming message pop-ups/overlays while keeping Wi-Fi on (shown when messaging is unlocked).</td></tr>
+          <tr><td><strong>Sensors in Sleep</strong></td><td><span class="pill">ON / OFF</span></td><td>Allows GPS and plugged-in environmental sensors to keep reading/logging in the background even while BMO's screen is asleep.</td></tr>
+          <tr><td><strong>Invert Buttons</strong></td><td><span class="pill">ON / OFF</span></td><td>Manually swaps the Left and Right button roles across BMO.</td></tr>
+          <tr><td><strong>Match 180</strong></td><td><span class="pill">ON / OFF</span></td><td>Automatically flips Left/Right buttons whenever <strong>Flip Screen 180</strong> is ON, so controls stay on the side you expect!</td></tr>
+          <tr><td><strong>Plot Time</strong></td><td><span class="pill blue">30s / 2m / 5m / 10m</span></td><td>Sets how often the Walk Plotter records a new GPS breadcrumb point while you move.</td></tr>
+          <tr><td><strong>React To</strong></td><td><span class="pill blue">Off / Env / Weather</span></td><td>Controls how the <strong>Face Page</strong> reacts: <strong>Off</strong> (calm/normal), <strong>Env</strong> (default — reacts to local temp, humidity &amp; pressure), or <strong>Weather</strong> (reacts to live Wi-Fi weather).</td></tr>
+          <tr><td><strong>MSG Wake</strong></td><td><span class="pill blue">No / Light / Deep</span></td><td>Chooses whether incoming messages wake BMO from sleep: never (<strong>No</strong>), from light sleep (<strong>Light</strong>), or from deep sleep (<strong>Deep</strong>).</td></tr>
+          <tr><td><strong>Shake Wake</strong></td><td><span class="pill">ON / OFF</span></td><td>Lets you wake BMO from sleep simply by giving it a shake (uses the MPU-6050 accelerometer).</td></tr>
+          <tr><td><strong>Tilt Scroll</strong></td><td><span class="pill">ON / OFF</span></td><td>Enables or disables tilting left/right (and returning to flat) to cycle pages and menus.</td></tr>
+          <tr><td><strong>Shake Exit</strong></td><td><span class="pill">ON / OFF</span></td><td>Lets you shake BMO to quickly exit the Options Menu, Wi-Fi Select Menu, and Games Menu.</td></tr>
+          <tr><td><strong>Save &amp; Exit</strong></td><td><span class="pill yellow">Save (&gt;)</span></td><td>Writes all changes to permanent memory (NVS), shows <em>"Settings Saved"</em>, and returns to your active page.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
