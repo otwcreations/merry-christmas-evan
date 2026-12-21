@@ -1122,15 +1122,15 @@
         <!-- Insulator ring -->
         <rect x="184" y="92" width="6" height="32" fill="#000"/>
 
-        <!-- Ring 2 (other middle section = SCL Clock) -->
-        <rect x="190" y="92" width="48" height="32" fill="#339af0" stroke="#fff" stroke-width="2"/>
-        <text x="214" y="112" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">SCL</text>
+        <!-- Ring 2 (other middle section = SDA Data) -->
+        <rect x="190" y="92" width="48" height="32" fill="#40c057" stroke="#fff" stroke-width="2"/>
+        <text x="214" y="112" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">SDA</text>
         <!-- Insulator ring -->
         <rect x="238" y="92" width="6" height="32" fill="#000"/>
 
-        <!-- Ring 1 (middle towards tip = SDA Data) -->
-        <rect x="244" y="92" width="48" height="32" fill="#40c057" stroke="#fff" stroke-width="2"/>
-        <text x="268" y="112" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">SDA</text>
+        <!-- Ring 1 (middle towards tip / 2nd from tip = SCL Clock) -->
+        <rect x="244" y="92" width="48" height="32" fill="#339af0" stroke="#fff" stroke-width="2"/>
+        <text x="268" y="112" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">SCL</text>
         <!-- Insulator ring -->
         <rect x="292" y="92" width="6" height="32" fill="#000"/>
 
@@ -1143,13 +1143,13 @@
         <text x="110" y="190" text-anchor="middle" fill="#e9ecef" font-size="11" font-weight="bold">Collar / Sleeve</text>
         <text x="110" y="204" text-anchor="middle" fill="#adb5bd" font-size="10">GND (Ground)</text>
 
-        <line x1="214" y1="126" x2="195" y2="218" stroke="#339af0" stroke-width="2"/>
-        <text x="195" y="234" text-anchor="middle" fill="#74c0fc" font-size="11" font-weight="bold">Middle (Rear)</text>
-        <text x="195" y="248" text-anchor="middle" fill="#a5d8ff" font-size="10">SCL (Clock)</text>
+        <line x1="214" y1="126" x2="195" y2="218" stroke="#40c057" stroke-width="2"/>
+        <text x="195" y="234" text-anchor="middle" fill="#8ce99a" font-size="11" font-weight="bold">Middle (Rear)</text>
+        <text x="195" y="248" text-anchor="middle" fill="#b2f2bb" font-size="10">SDA (Data)</text>
 
-        <line x1="268" y1="126" x2="275" y2="174" stroke="#40c057" stroke-width="2"/>
-        <text x="275" y="190" text-anchor="middle" fill="#8ce99a" font-size="11" font-weight="bold">Middle (Tip Side)</text>
-        <text x="275" y="204" text-anchor="middle" fill="#b2f2bb" font-size="10">SDA (Data)</text>
+        <line x1="268" y1="126" x2="275" y2="174" stroke="#339af0" stroke-width="2"/>
+        <text x="275" y="190" text-anchor="middle" fill="#74c0fc" font-size="11" font-weight="bold">Middle (2nd from Tip)</text>
+        <text x="275" y="204" text-anchor="middle" fill="#a5d8ff" font-size="10">SCL (Clock)</text>
 
         <line x1="322" y1="126" x2="346" y2="218" stroke="#ff6b6b" stroke-width="2"/>
         <text x="346" y="234" text-anchor="middle" fill="#ffa8a8" font-size="11" font-weight="bold">Tip (Farthest)</text>
@@ -1172,15 +1172,15 @@
         <text x="528" y="87" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">GND</text>
         <circle cx="528" cy="126" r="5" fill="#adb5bd"/>
 
-        <!-- Rear Middle / SCL Clock -->
-        <rect x="568" y="72" width="44" height="22" rx="4" fill="#339af0" stroke="#fff" stroke-width="2"/>
-        <text x="590" y="87" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">SCL</text>
-        <circle cx="590" cy="126" r="5" fill="#339af0"/>
+        <!-- Rear Middle / SDA Data -->
+        <rect x="568" y="72" width="44" height="22" rx="4" fill="#40c057" stroke="#fff" stroke-width="2"/>
+        <text x="590" y="87" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">SDA</text>
+        <circle cx="590" cy="126" r="5" fill="#40c057"/>
 
-        <!-- Tip-Side Middle / SDA Data -->
-        <rect x="630" y="72" width="44" height="22" rx="4" fill="#40c057" stroke="#fff" stroke-width="2"/>
-        <text x="652" y="87" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">SDA</text>
-        <circle cx="652" cy="126" r="5" fill="#40c057"/>
+        <!-- Tip-Side Middle (2nd from tip) / SCL Clock -->
+        <rect x="630" y="72" width="44" height="22" rx="4" fill="#339af0" stroke="#fff" stroke-width="2"/>
+        <text x="652" y="87" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">SCL</text>
+        <circle cx="652" cy="126" r="5" fill="#339af0"/>
 
         <!-- Deepest Tip Contact / VCC Voltage -->
         <rect x="692" y="72" width="46" height="22" rx="4" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
@@ -1189,13 +1189,13 @@
 
         <!-- Animated wire traces going to ESP32-C6 brain -->
         <path d="M528 131 V178" stroke="#adb5bd" stroke-width="3" stroke-dasharray="5 5" style="animation: dataFlow 1.6s linear infinite;"/>
-        <path d="M590 131 V205" stroke="#339af0" stroke-width="3" stroke-dasharray="5 5" style="animation: dataFlow 1.2s linear infinite;"/>
-        <path d="M652 131 V178" stroke="#40c057" stroke-width="3" stroke-dasharray="5 5" style="animation: dataFlow 1.1s linear infinite;"/>
+        <path d="M590 131 V205" stroke="#40c057" stroke-width="3" stroke-dasharray="5 5" style="animation: dataFlow 1.2s linear infinite;"/>
+        <path d="M652 131 V178" stroke="#339af0" stroke-width="3" stroke-dasharray="5 5" style="animation: dataFlow 1.1s linear infinite;"/>
         <path d="M715 131 V205" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="5 5" style="animation: dataFlow 1.4s linear infinite;"/>
 
         <text x="528" y="196" text-anchor="middle" fill="#e9ecef" font-size="10" font-weight="bold">GND (Collar Tab)</text>
-        <text x="590" y="222" text-anchor="middle" fill="#74c0fc" font-size="10" font-weight="bold">SCL (Middle Rear)</text>
-        <text x="652" y="196" text-anchor="middle" fill="#8ce99a" font-size="10" font-weight="bold">SDA (Middle Tip)</text>
+        <text x="590" y="222" text-anchor="middle" fill="#8ce99a" font-size="10" font-weight="bold">SDA (Middle Rear)</text>
+        <text x="652" y="196" text-anchor="middle" fill="#74c0fc" font-size="10" font-weight="bold">SCL (2nd from Tip)</text>
         <text x="715" y="222" text-anchor="middle" fill="#ffa8a8" font-size="10" font-weight="bold">VCC (Farthest Tip)</text>
 
         <text x="622" y="252" text-anchor="middle" fill="#ffe066" font-size="11" font-weight="bold">→ Goes straight to Evan's XIAO ESP32-C6 I²C Bus!</text>
@@ -1203,10 +1203,15 @@
 
       <div class="pin-legend">
         <div class="pin-chip"><span class="pin-dot" style="background:#ff6b6b;"></span><div><strong>Tip (farthest down):</strong> VCC / Voltage</div></div>
-        <div class="pin-chip"><span class="pin-dot" style="background:#40c057;"></span><div><strong>Middle towards tip:</strong> SDA / Data</div></div>
-        <div class="pin-chip"><span class="pin-dot" style="background:#339af0;"></span><div><strong>Other middle section:</strong> SCL / Clock</div></div>
+        <div class="pin-chip"><span class="pin-dot" style="background:#339af0;"></span><div><strong>Middle (2nd from tip):</strong> SCL / Clock</div></div>
+        <div class="pin-chip"><span class="pin-dot" style="background:#40c057;"></span><div><strong>Other middle section:</strong> SDA / Data</div></div>
         <div class="pin-chip"><span class="pin-dot" style="background:#495057;"></span><div><strong>Collar tab (closest to opening):</strong> GND / Ground</div></div>
       </div>
+    </div>
+
+    <div class="callout info">
+      <strong>🚀 Future Project Idea — RF Keycards with BMO!</strong><br>
+      Because the Cereal Port gives you a direct 4-pin I²C link to BMO's brain, you could build an <strong>RF / NFC reader &amp; writer module</strong> that plugs right into the side! Once programmed into the sketch, BMO could read, clone, or create your own custom keycards for future projects.
     </div>
 
     <div class="callout warn">
