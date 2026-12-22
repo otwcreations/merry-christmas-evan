@@ -672,6 +672,7 @@
     <a class="tab-pill" href="#cereal-port">🥣 Cereal Port</a>
     <a class="tab-pill" href="#sensor-baro">🌬️ Barometer</a>
     <a class="tab-pill" href="#sensor-temp">🌡️ Temp &amp; Hum</a>
+    <a class="tab-pill" href="#inside-bmo">🔧 Inside BMO</a>
     <a class="tab-pill" href="#games">Games &amp; Secrets</a>
     <a class="tab-pill" href="#firmware">Firmware Link</a>
   </div>
@@ -1393,6 +1394,679 @@
     </div>
   </section>
 
+  <!-- Section 8C: Inside BMO — Interactive Hardware & Wiring Blueprint -->
+  <style>
+    .pcb-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 10px;
+    }
+    .pcb-idx-btn {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pcb-idx-btn:hover {
+      border-color: #0ea5e9;
+      background: #e0f2fe;
+      color: #0c4a6e;
+    }
+    .pcb-idx-btn.active {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      color: #92400e;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+    }
+    .pcb-group-label {
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin: 6px 0 0;
+    }
+    .pcb-part {
+      cursor: pointer;
+      transition: opacity 0.18s ease, filter 0.18s ease;
+    }
+    .pcb-part:hover {
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+    }
+    .pcb-part.pcb-active {
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.98)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+    }
+    .pcb-bubble {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f1f5f9;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+    .pcb-bubble.visible {
+      display: block;
+      animation: pcbPop 0.2s ease-out;
+    }
+    @keyframes pcbPop {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .pcb-bubble-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .pcb-bubble-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fde047;
+      margin: 0;
+    }
+    .pcb-bubble-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+    .pcb-bubble-body {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      margin: 6px 0 10px;
+    }
+    .pcb-bubble-pins {
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 3px solid #38bdf8;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: #bae6fd;
+    }
+    .pcb-bubble-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .pcb-nav-btn {
+      border: 1px solid #475569;
+      background: #334155;
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .pcb-nav-btn:hover { background: #475569; }
+    .pcb-close-btn {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid #64748b;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+
+  <section class="manual-sec highlight-teal" id="inside-bmo" data-keywords="inside bmo cutaway pcb wiring diagram xiao esp32-c6 mosfet ao3401 q1 q2 resistor capacitor r1 r2 r3 r4 r5 r6 c1 c2 c3 compass qmc5883p mpu6050 gps antenna battery lipo oled cereal port 3.5mm jack pins interactive">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:linear-gradient(135deg,#0ca678,#099268);">🔧</div>
+      <div>
+        <h2>8C. Inside BMO — Interactive Hardware &amp; Wiring Blueprint</h2>
+        <p class="sec-sub">Click any part in the index or directly on the board to highlight it and open a detailed guide bubble</p>
+      </div>
+    </div>
+
+    <div class="callout info" style="margin-bottom:18px;">
+      <div class="callout-icon">🚀</div>
+      <div>
+        <strong>Hey Evan — this is really yours to build on!</strong><br>
+        Everything below is literally what's tucked inside your BMO's shell: a Wi-Fi/BLE microcontroller, smart battery-protection electronics, a custom PCB, and plug-in sensors. Every single part here is the same kind of hardware real engineers use every day. With the kit I gave you, you already have everything you need to start your own projects—from <strong>robotics</strong> and <strong>smart home IoT</strong> to <strong>weather stations, automated controllers, and custom games</strong>. Heading into high school, you're holding a real launchpad. Trace every wire, tap every chip, and imagine what you'll invent next!
+      </div>
+    </div>
+
+    <h3 style="margin:18px 0 8px;color:var(--bmo-navy);font-size:1.05rem;">1. Inside the Shell — Enclosure Cutaway &amp; Right-Side Port Profile</h3>
+    <p style="font-size:0.9rem;color:var(--bmo-muted);margin:0 0 10px;">
+      Looking inside the front of the case (with the OLED face glass removed so nothing overlaps): the <strong>rectangular GPS antenna</strong> is fixed to the very top inner wall, the <strong>1000&nbsp;mAh LiPo battery</strong> sits flat at the bottom directly underneath the OLED (not mounted on the PCB), the <strong>internal body of the 3.5&nbsp;mm Cereal Port jack</strong> sits at the upper-right wall (its circular plug hole is shown on the right-side profile), and the <strong>USB-C port</strong> sits flush at the lower-right wall.
+    </p>
+
+    <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;overflow-x:auto;margin-bottom:18px;">
+      <svg viewBox="0 0 820 420" width="100%" style="max-width:820px;display:block;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;" role="img" aria-label="BMO Interior Enclosure Cutaway and Right-Side Port Profile">
+        <defs>
+          <marker id="arrDark2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+
+        <!-- Panel 1: Front X-Ray Cutaway (NO OLED graphics, NO wires over OLED, NO circular jack hole) -->
+        <text x="200" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#102a43">INTERIOR CUTAWAY (Front Shell Open)</text>
+
+        <!-- Outer Case -->
+        <rect x="68" y="34" width="264" height="354" rx="22" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+        <rect x="80" y="46" width="240" height="330" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+        <!-- GPS Antenna Block (~1/3 size, same rectangular shape fixed to top inner wall) -->
+        <rect x="163" y="51" width="74" height="18" rx="3" fill="#d9c6a5" stroke="#8d6e63" stroke-width="1.6"/>
+        <rect x="171" y="55" width="58" height="10" rx="2" fill="#b0926a" stroke="#6d4c41" stroke-width="0.9"/>
+        <text x="200" y="63" text-anchor="middle" font-size="6.8" font-weight="800" fill="#fff">GPS ANT</text>
+        <text x="242" y="63" font-size="6.8" font-weight="700" fill="#64748b">(top wall)</text>
+
+        <!-- Coax running along LEFT inner wall (NOT across OLED) from top antenna block down to GPS at bottom edge -->
+        <path d="M 163 60 L 86 60 L 86 346 L 112 346" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <path d="M 163 60 L 86 60 L 86 346 L 112 346" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 2"/>
+
+        <!-- Empty OLED Zone Outline spanning exact space between antenna (y=69) and PCB (y=168) -->
+        <rect x="122" y="69" width="156" height="99" rx="8" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- 1000 mAh LiPo Battery fills exact vertical space from antenna bottom (y=69) to PCB top edge (y=168) -->
+        <rect x="132" y="69" width="136" height="99" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+        <rect x="132" y="69" width="136" height="16" rx="4" fill="#f59e0b" opacity="0.9"/>
+        <text x="200" y="80" text-anchor="middle" font-size="8" font-weight="800" fill="#111">3.7V 1S LiPo (1000 mAh)</text>
+        <text x="200" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">Under OLED &bull; Above PCB</text>
+        <text x="200" y="127" text-anchor="middle" font-size="7.5" fill="#475569">(Meets antenna &amp; board edge)</text>
+        <text x="200" y="140" text-anchor="middle" font-size="7.2" fill="#64748b">Fixed to bottom of case</text>
+
+        <!-- 3.5mm TRRS Female Jack BODY ONLY (no hole face in front cutaway!) -->
+        <rect x="290" y="112" width="30" height="44" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+        <rect x="295" y="118" width="20" height="32" rx="2" fill="#334155" stroke="#eab308" stroke-width="1"/>
+        <text x="305" y="137" text-anchor="middle" font-size="6.8" font-weight="800" fill="#fde047" transform="rotate(-90 305 137)">JACK BODY</text>
+        <line x1="322" y1="134" x2="352" y2="112" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="356" y="108" font-size="9" font-weight="700" fill="#102a43">Cereal Port Jack Body</text>
+        <text x="356" y="119" font-size="8" fill="#475569">(Hole faces right wall)</text>
+
+        <!-- Internal 4 wires from jack body dropping directly to taller PCB top edge -->
+        <path d="M 300 156 L 300 168" fill="none" stroke="#ef4444" stroke-width="1.4"/>
+        <path d="M 304 156 L 304 168" fill="none" stroke="#334155" stroke-width="1.4"/>
+        <path d="M 308 156 L 308 168" fill="none" stroke="#3b82f6" stroke-width="1.4"/>
+        <path d="M 312 156 L 312 168" fill="none" stroke="#22c55e" stroke-width="1.4"/>
+
+        <!-- Battery red/black wires dropping cleanly down to top of PCB -->
+        <path d="M 152 156 L 152 168" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+        <path d="M 159 156 L 159 168" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+
+        <!-- Taller 54x44 PCB (top edge nearly reaches jack body at y=156!) rotated 90 deg CW to match interactive diagram -->
+        <g transform="translate(92,168)">
+          <rect x="0" y="0" width="224" height="200" rx="8" fill="#0d5e3f" stroke="#22c55e" stroke-width="2"/>
+          <text x="112" y="13" text-anchor="middle" font-size="7.1" font-weight="800" fill="#bbf7d0">54&times;44 mm PCB (rotated 90&deg; CW &bull; USB-C right)</text>
+
+          <!-- U1 XIAO ESP32-C6 centered vertically on right edge with USB-C flush -->
+          <rect x="148" y="64" width="76" height="72" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="1.6"/>
+          <text x="183" y="96" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e2e8f0">XIAO</text>
+          <text x="183" y="107" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4ade80">ESP32-C6</text>
+          <!-- USB-C flush with RIGHT wall -->
+          <rect x="218" y="86" width="16" height="28" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Resistors (R1-R4 upper half), Q1 upper, Q2/R6/C2/C3 lower half -->
+          <rect x="114" y="20" width="26" height="8" rx="2" fill="#d6b48c"/>
+          <rect x="114" y="31" width="26" height="8" rx="2" fill="#d6b48c"/>
+          <rect x="114" y="42" width="26" height="8" rx="2" fill="#d6b48c"/>
+          <rect x="114" y="53" width="26" height="8" rx="2" fill="#d6b48c"/>
+          <rect x="150" y="38" width="14" height="10" rx="2" fill="#facc15"/>
+          <rect x="150" y="150" width="14" height="10" rx="2" fill="#facc15"/>
+          <rect x="114" y="160" width="20" height="10" rx="2" fill="#0284c7"/>
+
+          <!-- Sensor column order (top to bottom = rotated left-to-right): J_OLED -> Cereal -> Compass -> GPS (bottom edge) -->
+          <!-- 1) J_OLED header (top-left) -->
+          <rect x="52" y="20" width="14" height="36" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+          <!-- 2) Cereal Port header (below J_OLED) -->
+          <rect x="52" y="62" width="14" height="36" rx="2" fill="#1e293b" stroke="#c084fc" stroke-width="1.2"/>
+          <!-- 3) QMC5883P Compass (more toward bottom, over C3 area) -->
+          <rect x="44" y="114" width="38" height="44" rx="3" fill="#1d4ed8" fill-opacity="0.82" stroke="#93c5fd" stroke-width="1.2"/>
+          <text x="63" y="139" text-anchor="middle" font-size="6.4" font-weight="800" fill="#fff">COMP</text>
+          <!-- 4) ATGM336H GPS turned 90 deg, slim bar basically touching BOTTOM edge of PCB -->
+          <rect x="20" y="168" width="24" height="30" rx="3" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.4"/>
+          <text x="32" y="186" text-anchor="middle" font-size="6.1" font-weight="800" fill="#93c5fd" transform="rotate(-90 32 186)">GPS</text>
+          <!-- 5) Longer MPU-6050 hovering over Cereal header & slightly overlapping compass -->
+          <rect x="8" y="42" width="44" height="96" rx="4" fill="#0e7490" fill-opacity="0.82" stroke="#67e8f9" stroke-width="1.3"/>
+          <text x="30" y="90" text-anchor="middle" font-size="6.9" font-weight="800" fill="#fff" transform="rotate(-90 30 90)">MPU-6050</text>
+        </g>
+
+        <!-- Ghosted front buttons below PCB reference -->
+        <circle cx="138" cy="316" r="14" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <text x="138" y="342" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">LEFT (D8)</text>
+        <circle cx="262" cy="316" r="14" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <text x="262" y="342" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">RIGHT (D1)</text>
+
+        <text x="200" y="405" text-anchor="middle" font-size="9" fill="#475569">All wires run behind/beside the OLED &mdash; never across the glass</text>
+
+        <!-- Panel divider -->
+        <line x1="490" y1="26" x2="490" y2="400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+        <!-- Panel 2: Right-Side Profile (where the circular Cereal Port hole IS shown!) -->
+        <text x="640" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#102a43">RIGHT-SIDE PROFILE (Ports)</text>
+        <rect x="572" y="34" width="136" height="354" rx="18" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+        <rect x="562" y="294" width="11" height="44" rx="5" fill="#1e293b"/>
+        <text x="554" y="319" text-anchor="end" font-size="8.5" font-weight="700" fill="#334155">Buttons</text>
+        <text x="554" y="330" text-anchor="end" font-size="7.5" fill="#64748b">(Front)</text>
+
+        <!-- Cereal Port 3.5mm TRRS circular hole -->
+        <path d="M 708 108 L 670 108 A 26 26 0 0 0 670 160 L 708 160 Z" fill="#1e293b"/>
+        <circle cx="674" cy="134" r="16" fill="#0f172a" stroke="#eab308" stroke-width="4"/>
+        <circle cx="674" cy="134" r="7" fill="#000"/>
+        <line x1="714" y1="134" x2="736" y2="134" stroke="#334155" stroke-width="1.3" marker-start="url(#arrDark2)"/>
+        <text x="740" y="130" font-size="9.5" font-weight="800" fill="#102a43">Cereal Port</text>
+        <text x="740" y="142" font-size="8.5" fill="#475569">3.5 mm TRRS Hole</text>
+
+        <!-- USB-C Port flush lower-right -->
+        <rect x="661" y="266" width="24" height="54" rx="11" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+        <rect x="669" y="276" width="8" height="34" rx="3" fill="#0f172a"/>
+        <line x1="692" y1="293" x2="736" y2="293" stroke="#334155" stroke-width="1.3" marker-start="url(#arrDark2)"/>
+        <text x="740" y="289" font-size="9.5" font-weight="800" fill="#102a43">USB-C Port</text>
+        <text x="740" y="301" font-size="8.5" fill="#475569">Flush at frame wall</text>
+
+        <text x="640" y="405" text-anchor="middle" font-size="9" fill="#475569">Cereal hole upper &bull; USB-C lower</text>
+      </svg>
+    </div>
+
+    <h3 style="margin:22px 0 6px;color:var(--bmo-navy);font-size:1.05rem;">2. Interactive 54.0 &times; 44.0&nbsp;mm PCB &amp; Complete Wire Diagram</h3>
+    <p style="font-size:0.88rem;color:var(--bmo-muted);margin:0 0 8px;">
+      Tap any part in the index below—or click straight on the board—to highlight it and pop open a single, large info bubble. Both sides of the PCB are now evenly spaced around the centered <strong>XIAO ESP32-C6</strong>, the <strong>GPS</strong> is a slim rectangle flush with the right edge, the <strong>QMC5883P compass</strong> floats over <strong>C3</strong> (4 pins used, 5th hole empty), and the <strong>MPU-6050</strong> spans the full width of all 8 pins, hovering over the left header area and overlapping slightly with the compass.
+    </p>
+
+    <!-- Clickable Component Index -->
+    <div class="pcb-index" id="pcbIndex" role="group" aria-label="BMO PCB Component Index">
+      <div class="pcb-group-label">Core &amp; Power</div>
+      <button type="button" class="pcb-idx-btn" data-part="u1">U1 XIAO ESP32-C6</button>
+      <button type="button" class="pcb-idx-btn" data-part="j_xbat">J_XBAT (BAT+/&minus;)</button>
+      <button type="button" class="pcb-idx-btn" data-part="j_bat">J_BAT (1S LiPo)</button>
+      <button type="button" class="pcb-idx-btn" data-part="q1">Q1 AO3401 (Charge)</button>
+      <button type="button" class="pcb-idx-btn" data-part="q2">Q2 AO3401 (GPS PWR)</button>
+      <div class="pcb-group-label">Resistors &amp; Capacitors</div>
+      <button type="button" class="pcb-idx-btn" data-part="r12">R1–R2 (200k&Omega; BAT)</button>
+      <button type="button" class="pcb-idx-btn" data-part="r34">R3–R4 (200k&Omega; USB)</button>
+      <button type="button" class="pcb-idx-btn" data-part="r5">R5 (10k&Omega; Q1 Gate)</button>
+      <button type="button" class="pcb-idx-btn" data-part="r6">R6 (10k&Omega; Q2 Gate)</button>
+      <button type="button" class="pcb-idx-btn" data-part="c1">C1 (0.1&mu;F Filter)</button>
+      <button type="button" class="pcb-idx-btn" data-part="c2">C2 (0.1&mu;F)</button>
+      <button type="button" class="pcb-idx-btn" data-part="c3">C3 (10&mu;F Bulk)</button>
+      <div class="pcb-group-label">Sensors, Ports &amp; Buttons</div>
+      <button type="button" class="pcb-idx-btn" data-part="j_oled">J_OLED (Screen)</button>
+      <button type="button" class="pcb-idx-btn" data-part="j_cereal">Cereal Port (3.5mm)</button>
+      <button type="button" class="pcb-idx-btn" data-part="compass">QMC5883P Compass</button>
+      <button type="button" class="pcb-idx-btn" data-part="mpu">MPU-6050 IMU</button>
+      <button type="button" class="pcb-idx-btn" data-part="gps">ATGM336H GPS</button>
+      <button type="button" class="pcb-idx-btn" data-part="antenna">GPS Antenna</button>
+      <button type="button" class="pcb-idx-btn" data-part="j_sw">J_SW (Right Btn D1)</button>
+      <button type="button" class="pcb-idx-btn" data-part="j_btn">J_BTN (Left Btn D8)</button>
+    </div>
+
+    <div id="pcbBoardWrap" style="background:#0b1320;border:2px solid #1e293b;border-radius:14px;padding:12px;overflow-x:auto;">
+      <svg id="pcbSvg" viewBox="0 0 840 600" width="100%" style="max-width:840px;display:block;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;" role="img" aria-label="Interactive BMO v2 2-MOSFET PCB and Wiring Diagram">
+        <text x="420" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#7dd3fc">TOP VIEW &mdash; BMO v2 2-MOSFET PCB (54.0 &times; 44.0 mm) &bull; TAP ANY PART</text>
+        <text x="420" y="42" text-anchor="middle" font-size="10.2" fill="#94a3b8">Symmetric left/right margins around U1 &bull; All sensor pins go straight down into the board</text>
+
+        <!-- ===== SYMMETRIC GREEN PCB: x=180..660 (width 480, center 420), y=80..520 (height 440) ===== -->
+        <rect x="180" y="80" width="480" height="440" rx="22" fill="#0d5e3f" stroke="#22c55e" stroke-width="3"/>
+        <rect x="190" y="90" width="460" height="420" rx="14" fill="none" stroke="#15803d" stroke-width="1" stroke-dasharray="4 3"/>
+
+        <!-- 4 Corner M2 Mounting Holes -->
+        <circle cx="202" cy="102" r="9.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="638" cy="102" r="9.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="202" cy="498" r="9.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="638" cy="498" r="9.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+
+        <!-- ===== U1: XIAO ESP32-C6 (centered at X=420: left margin 152px, right margin 152px!) ===== -->
+        <g class="pcb-part" data-part="u1">
+          <rect x="332" y="80" width="176" height="206" rx="6" fill="#0f172a" stroke="#4ade80" stroke-width="2.2"/>
+          <rect x="375" y="58" width="90" height="44" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+          <text x="420" y="77" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">USB-C</text>
+          <text x="420" y="89" text-anchor="middle" font-size="7.2" font-weight="700" fill="#334155">FLUSH AT EDGE</text>
+          <text x="420" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#e2e8f0">U1</text>
+          <text x="420" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#4ade80">XIAO</text>
+          <text x="420" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">ESP32-C6</text>
+          <rect x="370" y="218" width="100" height="30" rx="4" fill="#1e293b" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="420" y="232" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fde047">UNDERSIDE</text>
+          <text x="420" y="242" text-anchor="middle" font-size="7.2" fill="#cbd5e1">BAT+ / BAT&minus;</text>
+
+          <!-- Left pins D0..D6 -->
+          <g font-size="9" font-weight="700" fill="#f8fafc">
+            <circle cx="346" cy="113" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="357" y="116">D0</text>
+            <circle cx="346" cy="139" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="357" y="142">D1</text>
+            <circle cx="346" cy="165" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="357" y="168">D2</text>
+            <circle cx="346" cy="191" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="357" y="194">D3</text>
+            <circle cx="346" cy="217" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="357" y="220">D4</text>
+            <circle cx="346" cy="243" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="357" y="246">D5</text>
+            <circle cx="346" cy="269" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="357" y="272">D6</text>
+          </g>
+          <!-- Right pins 5V..D7 -->
+          <g font-size="9" font-weight="700" fill="#f8fafc" text-anchor="end">
+            <circle cx="494" cy="113" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="483" y="116">5V</text>
+            <circle cx="494" cy="139" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="483" y="142">GND</text>
+            <circle cx="494" cy="165" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="483" y="168">3V3</text>
+            <circle cx="494" cy="191" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="483" y="194">D10</text>
+            <circle cx="494" cy="217" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="483" y="220">D9</text>
+            <circle cx="494" cy="243" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="483" y="246">D8</text>
+            <circle cx="494" cy="269" r="6" fill="#0b1320" stroke="#facc15" stroke-width="2.4"/><text x="483" y="272">D7</text>
+          </g>
+        </g>
+
+        <!-- ===== R1-R2 (BAT Divider 200k) ===== -->
+        <g class="pcb-part" data-part="r12" font-size="8.2" font-weight="800" fill="#fde68a">
+          <rect x="234" y="122" width="20" height="56" rx="4" fill="#d6b48c" stroke="#fef3c7" stroke-width="1.2"/>
+          <circle cx="244" cy="111" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="244" cy="189" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="244" y="102" text-anchor="middle">R1</text>
+
+          <rect x="259" y="122" width="20" height="56" rx="4" fill="#d6b48c" stroke="#fef3c7" stroke-width="1.2"/>
+          <circle cx="269" cy="111" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="269" cy="189" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="269" y="102" text-anchor="middle">R2</text>
+        </g>
+
+        <!-- ===== R3-R4 (USB Sense Divider 200k) ===== -->
+        <g class="pcb-part" data-part="r34" font-size="8.2" font-weight="800" fill="#fde68a">
+          <rect x="284" y="122" width="20" height="56" rx="4" fill="#d6b48c" stroke="#fef3c7" stroke-width="1.2"/>
+          <circle cx="294" cy="111" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="294" cy="189" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="294" y="102" text-anchor="middle">R3</text>
+
+          <rect x="309" y="122" width="20" height="56" rx="4" fill="#d6b48c" stroke="#fef3c7" stroke-width="1.2"/>
+          <circle cx="319" cy="111" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="319" cy="189" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="319" y="102" text-anchor="middle">R4</text>
+        </g>
+
+        <!-- ===== C1 (0.1uF ceramic) ===== -->
+        <g class="pcb-part" data-part="c1">
+          <rect x="234" y="216" width="54" height="26" rx="5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.4"/>
+          <circle cx="224" cy="229" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="298" cy="229" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="261" y="233" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e293b">C1</text>
+        </g>
+
+        <!-- ===== Q1 (AO3401 P-CH MOSFET — Charge Cut-Off) ===== -->
+        <g class="pcb-part" data-part="q1">
+          <rect x="224" y="278" width="32" height="22" rx="3" fill="#111827" stroke="#facc15" stroke-width="1.6"/>
+          <rect x="235" y="267" width="10" height="10" fill="#facc15"/>
+          <rect x="227" y="301" width="10" height="10" fill="#facc15"/>
+          <rect x="243" y="301" width="10" height="10" fill="#facc15"/>
+          <text x="240" y="263" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fde047">Q1</text>
+          <text x="240" y="292" text-anchor="middle" font-size="6.8" font-weight="700" fill="#fff">P-CH</text>
+        </g>
+
+        <!-- ===== R5 (10k horizontal) ===== -->
+        <g class="pcb-part" data-part="r5">
+          <rect x="284" y="286" width="54" height="20" rx="4" fill="#d6b48c" stroke="#fef3c7" stroke-width="1.2"/>
+          <circle cx="274" cy="296" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="348" cy="296" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="311" y="299" text-anchor="middle" font-size="8" font-weight="800" fill="#1e293b">R5</text>
+        </g>
+
+        <!-- ===== J_XBAT (Switched Battery to XIAO underside pads) ===== -->
+        <g class="pcb-part" data-part="j_xbat">
+          <rect x="386" y="296" width="68" height="30" rx="4" fill="#1e293b" stroke="#fde047" stroke-width="1.6"/>
+          <rect x="398" y="305" width="11" height="11" fill="#0b1320" stroke="#ef4444" stroke-width="2.2"/>
+          <circle cx="436" cy="311" r="5.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2.2"/>
+          <text x="420" y="292" text-anchor="middle" font-size="7.8" font-weight="800" fill="#fde047">J_XBAT</text>
+          <path d="M 404 305 L 404 248" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/>
+          <path d="M 436 305 L 436 248" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+        </g>
+
+        <!-- ===== Q2 (AO3401 P-CH MOSFET — GPS 3V3 Power Switch) ===== -->
+        <g class="pcb-part" data-part="q2">
+          <rect x="526" y="162" width="32" height="22" rx="3" fill="#111827" stroke="#facc15" stroke-width="1.6"/>
+          <rect x="537" y="151" width="10" height="10" fill="#facc15"/>
+          <rect x="529" y="185" width="10" height="10" fill="#facc15"/>
+          <rect x="545" y="185" width="10" height="10" fill="#facc15"/>
+          <text x="542" y="146" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fde047">Q2</text>
+          <text x="542" y="176" text-anchor="middle" font-size="6.8" font-weight="700" fill="#fff">P-CH</text>
+        </g>
+
+        <!-- ===== R6 (10k vertical) ===== -->
+        <g class="pcb-part" data-part="r6">
+          <rect x="576" y="136" width="20" height="56" rx="4" fill="#d6b48c" stroke="#fef3c7" stroke-width="1.2"/>
+          <circle cx="586" cy="125" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="586" cy="203" r="4.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="586" y="116" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fde68a">R6</text>
+        </g>
+
+        <!-- ===== C2 & C3 identical compact size (28x24), poles tucked close to body, clear of U1 (x=508) and each other ===== -->
+        <g class="pcb-part" data-part="c2">
+          <line x1="527" y1="264" x2="531" y2="264" stroke="#cbd5e1" stroke-width="1.6"/>
+          <line x1="559" y1="264" x2="563" y2="264" stroke="#cbd5e1" stroke-width="1.6"/>
+          <rect x="531" y="252" width="28" height="24" rx="5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3"/>
+          <circle cx="523" cy="264" r="4.4" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="567" cy="264" r="4.4" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="545" y="267" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f172a">C2</text>
+        </g>
+        <g class="pcb-part" data-part="c3">
+          <line x1="596" y1="264" x2="599" y2="264" stroke="#cbd5e1" stroke-width="1.6"/>
+          <line x1="627" y1="264" x2="631" y2="264" stroke="#cbd5e1" stroke-width="1.6"/>
+          <rect x="599" y="252" width="28" height="24" rx="5" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+          <rect x="587" y="259.6" width="8.8" height="8.8" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <circle cx="635" cy="264" r="4.4" fill="#0b1320" stroke="#facc15" stroke-width="2"/>
+          <text x="613" y="267" text-anchor="middle" font-size="7.8" font-weight="800" fill="#fff">C3</text>
+        </g>
+
+        <!-- ===== LEFT & RIGHT EDGE HEADERS (Even margins!) ===== -->
+        <!-- J_BAT -->
+        <g class="pcb-part" data-part="j_bat">
+          <rect x="192" y="138" width="24" height="46" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+          <rect x="198" y="146" width="11" height="11" fill="#0b1320" stroke="#ef4444" stroke-width="2"/>
+          <circle cx="204" cy="172" r="5.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/>
+          <text x="204" y="132" text-anchor="middle" font-size="7.6" font-weight="800" fill="#fca5a5">J_BAT</text>
+          <!-- Off-board battery -->
+          <rect x="20" y="120" width="108" height="62" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="74" y="145" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">1S LiPo</text>
+          <text x="74" y="159" text-anchor="middle" font-size="8" fill="#cbd5e1">3.7V 1000mAh</text>
+          <path d="M 128 144 L 198 151" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+          <path d="M 128 160 L 198 172" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+        </g>
+
+        <!-- J_SW (Right Button D1) -->
+        <g class="pcb-part" data-part="j_sw">
+          <rect x="192" y="204" width="24" height="42" rx="4" fill="#1e293b" stroke="#60a5fa" stroke-width="1.8"/>
+          <rect x="198" y="211" width="11" height="11" fill="#0b1320" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="204" cy="235" r="5.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/>
+          <text x="204" y="199" text-anchor="middle" font-size="7.6" font-weight="800" fill="#93c5fd">J_SW</text>
+          <rect x="20" y="202" width="108" height="48" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="44" cy="226" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="86" y="223" text-anchor="middle" font-size="8.6" font-weight="800" fill="#93c5fd">RIGHT BTN</text>
+          <text x="86" y="234" text-anchor="middle" font-size="7.5" fill="#cbd5e1">D1</text>
+          <path d="M 128 218 L 198 216" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+          <path d="M 128 232 L 198 235" fill="none" stroke="#cbd5e1" stroke-width="2.2"/>
+        </g>
+
+        <!-- J_BTN (Left Button D8) -->
+        <g class="pcb-part" data-part="j_btn">
+          <rect x="624" y="154" width="24" height="42" rx="4" fill="#1e293b" stroke="#60a5fa" stroke-width="1.8"/>
+          <rect x="630" y="161" width="11" height="11" fill="#0b1320" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="636" cy="185" r="5.5" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/>
+          <text x="636" y="148" text-anchor="middle" font-size="7.6" font-weight="800" fill="#93c5fd">J_BTN</text>
+          <rect x="712" y="150" width="108" height="48" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="736" cy="174" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="778" y="171" text-anchor="middle" font-size="8.6" font-weight="800" fill="#93c5fd">LEFT BTN</text>
+          <text x="778" y="182" text-anchor="middle" font-size="7.5" fill="#cbd5e1">D8</text>
+          <path d="M 641 166 L 712 166" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+          <path d="M 641 185 L 712 180" fill="none" stroke="#cbd5e1" stroke-width="2.2"/>
+        </g>
+
+        <!-- ===== SYMMETRIC BOTTOM I2C + GPS PORT ROW (25px left margin & 25px right margin!) ===== -->
+        <!-- Slot 1: J_OLED (x=205..299) -->
+        <g class="pcb-part" data-part="j_oled">
+          <rect x="205" y="346" width="94" height="30" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+          <g font-size="7.2" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+            <rect x="213" y="356" width="11" height="11" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/><text x="218" y="353">G</text>
+            <circle cx="241" cy="361" r="5" fill="#0b1320" stroke="#ef4444" stroke-width="2"/><text x="241" y="353">3V</text>
+            <circle cx="263" cy="361" r="5" fill="#0b1320" stroke="#3b82f6" stroke-width="2"/><text x="263" y="353">C</text>
+            <circle cx="285" cy="361" r="5" fill="#0b1320" stroke="#22c55e" stroke-width="2"/><text x="285" y="353">D</text>
+          </g>
+          <text x="252" y="340" text-anchor="middle" font-size="8" font-weight="800" fill="#7dd3fc">J_OLED</text>
+          <!-- Wires to off-board OLED -->
+          <path d="M 219 376 L 219 492 L 154 542" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <path d="M 241 376 L 241 496 L 178 542" fill="none" stroke="#ef4444" stroke-width="2"/>
+          <path d="M 263 376 L 263 500 L 202 542" fill="none" stroke="#3b82f6" stroke-width="2"/>
+          <path d="M 285 376 L 285 504 L 226 542" fill="none" stroke="#22c55e" stroke-width="2"/>
+          <rect x="86" y="542" width="212" height="44" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+          <text x="192" y="562" text-anchor="middle" font-size="10" font-weight="800" fill="#e0f2fe">1.5" SH1107 OLED (0x3C)</text>
+          <text x="192" y="575" text-anchor="middle" font-size="7.8" fill="#bae6fd">GND &bull; 3.3V &bull; SCL &bull; SDA</text>
+        </g>
+
+        <!-- Slot 2: J_SHT4X / Cereal Port (x=317..411) -->
+        <g class="pcb-part" data-part="j_cereal">
+          <rect x="317" y="346" width="94" height="30" rx="4" fill="#1e293b" stroke="#c084fc" stroke-width="1.8"/>
+          <g font-size="7.2" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+            <rect x="325" y="356" width="11" height="11" fill="#0b1320" stroke="#ef4444" stroke-width="2"/><text x="330" y="353">V</text>
+            <circle cx="353" cy="361" r="5" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/><text x="353" y="353">G</text>
+            <circle cx="375" cy="361" r="5" fill="#0b1320" stroke="#3b82f6" stroke-width="2"/><text x="375" y="353">C</text>
+            <circle cx="397" cy="361" r="5" fill="#0b1320" stroke="#22c55e" stroke-width="2"/><text x="397" y="353">D</text>
+          </g>
+          <text x="364" y="340" text-anchor="middle" font-size="8" font-weight="800" fill="#d8b4fe">CEREAL</text>
+          <!-- 4 wires down to jack -->
+          <path d="M 330 376 L 330 492 L 392 542" fill="none" stroke="#ef4444" stroke-width="2"/>
+          <path d="M 353 376 L 353 496 L 424 542" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <path d="M 375 376 L 375 500 L 456 542" fill="none" stroke="#3b82f6" stroke-width="2"/>
+          <path d="M 397 376 L 397 504 L 488 542" fill="none" stroke="#22c55e" stroke-width="2"/>
+          <rect x="332" y="542" width="248" height="44" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
+          <text x="456" y="562" text-anchor="middle" font-size="10" font-weight="800" fill="#f3e8ff">🥣 3.5 mm TRRS Jack</text>
+          <text x="456" y="575" text-anchor="middle" font-size="7.8" fill="#e9d5ff">Tip: 3V3 &bull; R1: SCL &bull; R2: SDA &bull; Collar: GND</text>
+        </g>
+
+        <!-- Slot 3: J_BMP280 -> QMC5883P Compass (x=429..523) -->
+        <rect x="429" y="346" width="94" height="30" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+        <g font-size="7.2" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+          <rect x="437" y="356" width="11" height="11" fill="#0b1320" stroke="#ef4444" stroke-width="2"/><text x="442" y="353">V</text>
+          <circle cx="465" cy="361" r="5" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/><text x="465" y="353">G</text>
+          <circle cx="487" cy="361" r="5" fill="#0b1320" stroke="#3b82f6" stroke-width="2"/><text x="487" y="353">C</text>
+          <circle cx="509" cy="361" r="5" fill="#0b1320" stroke="#22c55e" stroke-width="2"/><text x="509" y="353">D</text>
+        </g>
+        <text x="476" y="340" text-anchor="middle" font-size="7.6" font-weight="800" fill="#fcd34d">J_BMP</text>
+
+        <!-- Slot 4: J_GPS (x=541..635, right margin 25px!) -->
+        <rect x="541" y="346" width="94" height="30" rx="4" fill="#1e293b" stroke="#60a5fa" stroke-width="1.8"/>
+        <g font-size="7.2" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+          <rect x="549" y="356" width="11" height="11" fill="#0b1320" stroke="#ef4444" stroke-width="2"/><text x="554" y="353">V</text>
+          <circle cx="577" cy="361" r="5" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/><text x="577" y="353">G</text>
+          <circle cx="599" cy="361" r="5" fill="#0b1320" stroke="#f59e0b" stroke-width="2"/><text x="599" y="353">TX</text>
+          <circle cx="621" cy="361" r="5" fill="#0b1320" stroke="#ec4899" stroke-width="2"/><text x="621" y="353">RX</text>
+        </g>
+
+        <!-- ===== Coax line from GPS cleanly across top-side to LEFT GPS Antenna Block ===== -->
+        <g class="pcb-part" data-part="antenna">
+          <path d="M 552 316 L 552 290 L 140 290 L 140 317 L 128 317" fill="none" stroke="#94a3b8" stroke-width="2.3"/>
+          <rect x="20" y="294" width="108" height="46" rx="6" fill="#d6b48c" stroke="#fef3c7" stroke-width="1.6"/>
+          <text x="74" y="314" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">GPS ANTENNA</text>
+          <text x="74" y="326" text-anchor="middle" font-size="7.2" fill="#334155">Left / Top Wall</text>
+        </g>
+
+        <!-- ===== SLIM VERTICAL GPS ON BOARD ABOVE J_GPS (flush with right PCB edge x=660!) ===== -->
+        <g class="pcb-part" data-part="gps">
+          <rect x="538" y="316" width="122" height="26" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+          <text x="599" y="332" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">ATGM336H GPS</text>
+        </g>
+
+        <!-- ===== QMC5883P Compass shifted LEFT so its V pin sits directly over J_BMP280 V pin (x=442.5)! ===== -->
+        <g class="pcb-part" data-part="compass">
+          <rect x="424" y="292" width="112" height="72" rx="5" fill="#1d4ed8" fill-opacity="0.78" stroke="#93c5fd" stroke-width="2"/>
+          <text x="480" y="312" text-anchor="middle" font-size="8.8" font-weight="800" fill="#fff">QMC5883P</text>
+          <text x="480" y="324" text-anchor="middle" font-size="7.1" fill="#dbeafe">COMPASS (0x2C)</text>
+          <!-- 4 gold pins aligned straight down onto J_BMP280 V/G/C/D (442.5, 465, 487, 509) + 5th EMPTY hole -->
+          <circle cx="442.5" cy="347" r="4" fill="#facc15" stroke="#fff" stroke-width="1"/>
+          <circle cx="465" cy="347" r="4" fill="#facc15" stroke="#fff" stroke-width="1"/>
+          <circle cx="487" cy="347" r="4" fill="#facc15" stroke="#fff" stroke-width="1"/>
+          <circle cx="509" cy="347" r="4" fill="#facc15" stroke="#fff" stroke-width="1"/>
+          <circle cx="527" cy="347" r="4.2" fill="none" stroke="#fca5a5" stroke-width="2" stroke-dasharray="2 1"/>
+          <text x="480" y="359" text-anchor="middle" font-size="6.4" font-weight="700" fill="#fde047">4 pins &bull; 5th EMPTY</text>
+        </g>
+
+        <!-- ===== J_MPU6050 8-pin row (centered X=420, x=322..518) ===== -->
+        <rect x="322" y="458" width="196" height="28" rx="4" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.8"/>
+        <g font-size="7" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+          <rect x="330" y="466" width="11" height="11" fill="#0b1320" stroke="#ef4444" stroke-width="2"/><text x="335" y="463">V</text>
+          <circle cx="358" cy="472" r="4.8" fill="#0b1320" stroke="#94a3b8" stroke-width="2"/><text x="358" y="463">G</text>
+          <circle cx="380" cy="472" r="4.8" fill="#0b1320" stroke="#3b82f6" stroke-width="2"/><text x="380" y="463">C</text>
+          <circle cx="402" cy="472" r="4.8" fill="#0b1320" stroke="#22c55e" stroke-width="2"/><text x="402" y="463">D</text>
+          <circle cx="424" cy="472" r="4.8" fill="#0b1320" stroke="#64748b" stroke-width="1.5"/><text x="424" y="463">XD</text>
+          <circle cx="446" cy="472" r="4.8" fill="#0b1320" stroke="#64748b" stroke-width="1.5"/><text x="446" y="463">XC</text>
+          <circle cx="468" cy="472" r="4.8" fill="#0b1320" stroke="#64748b" stroke-width="1.5"/><text x="468" y="463">A0</text>
+          <circle cx="490" cy="472" r="4.8" fill="#0b1320" stroke="#64748b" stroke-width="1.5"/><text x="490" y="463">IN</text>
+        </g>
+
+        <!-- ===== MPU-6050 (LONGER, FULL 8-pin width, hovers slightly further over compass!) ===== -->
+        <g class="pcb-part" data-part="mpu">
+          <rect x="322" y="352" width="196" height="110" rx="6" fill="#0e7490" fill-opacity="0.74" stroke="#67e8f9" stroke-width="2.2"/>
+          <text x="420" y="400" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">MPU-6050 (0x68)</text>
+          <text x="420" y="415" text-anchor="middle" font-size="8" fill="#cffafe">Full 8-pin width &bull; hovers over Cereal header</text>
+          <text x="420" y="427" text-anchor="middle" font-size="7.5" fill="#fde047">Overlaps compass edge &bull; pins straight down</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Single Large Interactive Detail Bubble (one at a time) -->
+    <div id="pcbBubble" class="pcb-bubble" role="status" aria-live="polite">
+      <div class="pcb-bubble-top">
+        <div>
+          <h4 class="pcb-bubble-title" id="pcbBubbleTitle">Select a Component</h4>
+          <span class="pcb-bubble-badge" id="pcbBubbleBadge">Part Details</span>
+        </div>
+        <button type="button" class="pcb-close-btn" id="pcbCloseBtn">Close ✕</button>
+      </div>
+      <p class="pcb-bubble-body" id="pcbBubbleBody"></p>
+      <div class="pcb-bubble-pins" id="pcbBubblePins"></div>
+      <div class="pcb-bubble-nav">
+        <button type="button" class="pcb-nav-btn" id="pcbPrevBtn">← Previous Part</button>
+        <button type="button" class="pcb-nav-btn" id="pcbNextBtn">Next Part →</button>
+        <span id="pcbCounter" style="font-size:0.78rem;color:#94a3b8;margin-left:auto;"></span>
+      </div>
+    </div>
+
+    <!-- Color-coded Wire Legend -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:0.8rem;font-weight:700;margin:16px 0 18px;">
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#fee2e2;color:#991b1b;padding:4px 10px;border-radius:999px;"><span style="width:11px;height:11px;border-radius:50%;background:#ef4444;display:inline-block;"></span>Red: +VBAT / 3.3V</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#e2e8f0;color:#1e293b;padding:4px 10px;border-radius:999px;"><span style="width:11px;height:11px;border-radius:50%;background:#334155;display:inline-block;"></span>Black/Gray: GND</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:999px;"><span style="width:11px;height:11px;border-radius:50%;background:#3b82f6;display:inline-block;"></span>Blue: SCL (D5)</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;"><span style="width:11px;height:11px;border-radius:50%;background:#22c55e;display:inline-block;"></span>Green: SDA (D4)</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;"><span style="width:11px;height:11px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>Amber: GPS TX (D6)</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#fce7f3;color:#9d174d;padding:4px 10px;border-radius:999px;"><span style="width:11px;height:11px;border-radius:50%;background:#ec4899;display:inline-block;"></span>Pink: GPS RX (D7)</span>
+    </div>
+
+    <h3 style="margin:18px 0 8px;color:var(--bmo-navy);font-size:1.05rem;">3. Complete Pin-by-Pin Reference (Verified Against Firmware)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Pin / Part</th><th>Signal / Value</th><th>Connected To</th><th>Why It's There</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>D0</strong></td><td><code>BAT_ADC_PIN</code></td><td>R1 (200k&Omega;) / R2 (200k&Omega;) + C1 (0.1&nbsp;&mu;F)</td><td>Safely cuts 4.2&nbsp;V battery voltage in half so BMO can read its exact %</td></tr>
+          <tr><td><strong>D1</strong></td><td><code>RIGHT_BUTTON_PIN</code></td><td><code>J_SW</code> (Right Front Button)</td><td>Momentary press to GND — right button &amp; wake trigger</td></tr>
+          <tr><td><strong>D2</strong></td><td><code>USB_SENSE_PIN</code></td><td>R3 (200k&Omega;) / R4 (200k&Omega;)</td><td>Safely divides USB 5&nbsp;V so BMO detects charging/USB plug-in</td></tr>
+          <tr><td><strong>D3</strong></td><td><code>CHG_CTRL_PIN</code></td><td><strong>Q1 (AO3401 P-CH)</strong> + R5 (10k&Omega;)</td><td>Smart battery charge cut-off switch (90% Dock / 95% Standard)</td></tr>
+          <tr><td><strong>D4</strong></td><td><code>I2C_SDA_PIN</code></td><td>OLED, Cereal Port Ring&nbsp;2, Compass, MPU</td><td>Shared I&sup2;C Data bus (one wire talks to all sensors!)</td></tr>
+          <tr><td><strong>D5</strong></td><td><code>I2C_SCL_PIN</code></td><td>OLED, Cereal Port Ring&nbsp;1, Compass, MPU</td><td>Shared I&sup2;C Clock bus keeping all sensors in sync</td></tr>
+          <tr><td><strong>D6</strong></td><td><code>GPS_TX_PIN</code></td><td><code>J_GPS</code> &rarr; ATGM336H RX</td><td>Serial transmit from ESP32-C6 to GPS module</td></tr>
+          <tr><td><strong>D7</strong></td><td><code>GPS_RX_PIN</code></td><td><code>J_GPS</code> &larr; ATGM336H TX</td><td>Serial receive of live satellite coordinates &amp; speed</td></tr>
+          <tr><td><strong>D8</strong></td><td><code>LEFT_BUTTON_PIN</code></td><td><code>J_BTN</code> (Left Front Button)</td><td>Momentary press to GND — left button &amp; combo controls</td></tr>
+          <tr><td><strong>D9</strong></td><td><code>GPS_PWR_PIN</code></td><td><strong>Q2 (AO3401 P-CH)</strong> + R6 (10k&Omega;)</td><td>Cuts 3.3&nbsp;V power to GPS completely during sleep to save battery</td></tr>
+          <tr><td><strong>D10</strong></td><td><code>ENV_PWR_PIN</code></td><td>Switched 3.3&nbsp;V &rarr; Compass + MPU-6050</td><td>Powers low-draw (~5&nbsp;mA) compass &amp; motion sensor directly</td></tr>
+          <tr><td><strong>5V / GND / 3V3</strong></td><td>Power Rails</td><td>USB 5&nbsp;V divider, OLED, Cereal Port Tip, Q2</td><td>Continuous regulated power rails across the board</td></tr>
+          <tr><td><strong>BAT+ / BAT&minus;</strong></td><td>XIAO Underside Pads</td><td><code>J_XBAT</code> (<code>B+</code>, <code>G</code>) via Q1</td><td>Links switched LiPo battery directly to XIAO's onboard charger</td></tr>
+          <tr><td><strong>C2 / C3</strong></td><td>0.1&nbsp;&mu;F / 10&nbsp;&mu;F Caps</td><td>3.3&nbsp;V rail / GPS &amp; sensor decoupling</td><td>Smooths power spikes; QMC5883P compass floats over C3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- Section 9: Games Arcade & Secrets -->
   <section class="manual-sec" id="games" data-keywords="games brick breaker snake 3-cup snowball battery heist rat king amo mo office space cruiser roll ball">
     <div class="sec-header">
@@ -1577,6 +2251,129 @@
     });
     tabLinks.forEach((t, idx) => t.classList.toggle("active", idx === activeIdx));
   }, { passive: true });
+</script>
+<script>
+(function() {
+  const PARTS = [
+    { id: "u1", title: "U1 — Seeed Studio XIAO ESP32-C6", badge: "Main Brain • Wi-Fi & BLE",
+      body: "The tiny computer running everything inside BMO: the OLED graphics, games, compass math, GPS tracking, Wi-Fi dashboard, and smart battery charging. Its USB-C port sits flush against the right frame wall for easy charging and coding.",
+      pins: "Left: D0 (BAT ADC), D1 (R-Btn), D2 (USB Sense), D3 (Q1 Charge), D4 (SDA), D5 (SCL), D6 (GPS TX)  •  Right: 5V, GND, 3V3, D10 (Env PWR), D9 (Q2 GPS PWR), D8 (L-Btn), D7 (GPS RX)" },
+    { id: "j_xbat", title: "J_XBAT — Underside Battery Link", badge: "Smart Charger Bridge",
+      body: "Connects the PCB's switched battery output (controlled by MOSFET Q1) directly to the BAT+ and BAT− solder pads hidden underneath the XIAO ESP32-C6. That lets BMO charge via USB-C and automatically pause charging at 90% (Dock Mode) or 95% (Standard).",
+      pins: "Square pad B+ → XIAO underside BAT+  •  Round pad G → XIAO underside BAT−" },
+    { id: "j_bat", title: "J_BAT — 1S LiPo Battery Input", badge: "3.7V Nominal / 1000 mAh",
+      body: "Brings power in from the flat rechargeable LiPo battery mounted at the bottom of BMO's case directly underneath the OLED screen. Always match Red to + and Black to −!",
+      pins: "Square pad (+) Red → VBAT  •  Round pad (−) Black → GND" },
+    { id: "q1", title: "Q1 — AO3401 P-Channel MOSFET", badge: "Smart Charge Cut-Off Switch",
+      body: "Acts like a super-fast electronic relay between the battery and the XIAO's charger. When D3 switches Q1 off, charging stops cleanly without draining the battery—keeping it healthy for years.",
+      pins: "Top single pad (3:D) → VBAT  •  Bottom-left (1:G) → D3 + R5 (10kΩ)  •  Bottom-right (2:S) → J_XBAT B+" },
+    { id: "q2", title: "Q2 — AO3401 P-Channel MOSFET", badge: "GPS Power Switch",
+      body: "Cuts 3.3 V power completely to the ATGM336H GPS module when BMO goes to sleep. Because GPS draws ~42 mA when active, switching it off makes battery life dramatically longer!",
+      pins: "Top single pad (3:D) → 3V3  •  Bottom-left (1:G) → D9 + R6 (10kΩ)  •  Bottom-right (2:S) → J_GPS V" },
+    { id: "r12", title: "R1 & R2 — 200kΩ Resistors (×2)", badge: "Battery Voltage Divider",
+      body: "A fully charged LiPo is 4.2 V, which is too high for the ESP32-C6's analog input. Together R1 and R2 cut the voltage cleanly in half (max 2.1 V) so pin D0 can safely measure your exact battery percentage.",
+      pins: "Between VBAT and GND; midpoint feeds D0 (BAT_ADC_PIN)" },
+    { id: "r34", title: "R3 & R4 — 200kΩ Resistors (×2)", badge: "USB 5V Sense Divider",
+      body: "Cuts USB-C 5 V down to a safe ~2.5 V signal for pin D2. That's how BMO instantly knows when you plug in a USB cable to charge or wake up.",
+      pins: "Between 5V (USB) and GND; midpoint feeds D2 (USB_SENSE_PIN)" },
+    { id: "r5", title: "R5 — 10kΩ Resistor", badge: "Q1 Gate Bias",
+      body: "Keeps the gate of MOSFET Q1 at a stable, predictable voltage during boot or reset so charging doesn't flicker unexpectedly.",
+      pins: "Connects between D3 / Q1 Gate and bias rail" },
+    { id: "r6", title: "R6 — 10kΩ Resistor", badge: "Q2 Gate Bias",
+      body: "Keeps the gate of MOSFET Q2 steady during startup so the GPS power switch stays cleanly off until firmware wakes it up.",
+      pins: "Connects between D9 / Q2 Gate and 3V3 rail" },
+    { id: "c1", title: "C1 — 0.1 µF Ceramic Capacitor", badge: "ADC Noise Filter",
+      body: "Tiny shock absorber for electricity! It smooths out micro-ripples on pin D0 so your battery percentage reads steady instead of bouncing up and down.",
+      pins: "Across D0 (BAT_ADC_PIN) and GND" },
+    { id: "c2", title: "C2 — 0.1 µF Decoupling Capacitor", badge: "High-Frequency Filter",
+      body: "Filters quick voltage spikes right next to the power switch and GPS rails so digital chips stay rock-solid.",
+      pins: "Across 3.3 V rail and GND" },
+    { id: "c3", title: "C3 — 10 µF Ceramic Capacitor", badge: "Non-Directional Bulk Cap",
+      body: "Holds a tiny reserve of energy right next to the sensors to handle sudden current bursts (like when the GPS locks onto satellites). Because this build uses a non-directional ceramic capacitor instead of an electrolytic one, there's no liquid electrolyte to dry out—so it should last way longer! The QMC5883P compass floats right above C3.",
+      pins: "Non-directional (either orientation works) • Square left pad & round right pad across 3.3 V rail and GND" },
+    { id: "j_oled", title: "J_OLED — 1.5\" SH1107 Display Port", badge: "I²C Address 0x3C",
+      body: "Far-left slot of the I²C array driving BMO's crisp 128×128 OLED screen. Powered from continuous 3.3 V so it wakes instantaneously when you tap a button or shake BMO.",
+      pins: "1: G (GND)  •  2: 3V (3.3 V)  •  3: C (SCL / D5)  •  4: D (SDA / D4)" },
+    { id: "j_cereal", title: "Cereal Port — 3.5 mm TRRS Jack", badge: "Plug-and-Play I²C Port",
+      body: "The second slot in the I²C array (between the OLED and compass). Four color-coded wires run along the inner right wall up to the female audio jack so you can hot-plug your Barometer or Temp & Humidity sensor anytime!",
+      pins: "V (3.3V) → Tip  •  C (SCL / D5) → Ring 1  •  D (SDA / D4) → Ring 2  •  G (GND) → Collar" },
+    { id: "compass", title: "QMC5883P — 3-Axis Magnetometer", badge: "Compass • I²C 0x2C",
+      body: "Senses Earth's magnetic field so BMO's Compass, GetMeBack, and Magnetic Field pages know which way is North. It plugs into the I²C slot closest to the GPS and floats over C3. Only 4 pins are used—the 5th hole stays empty!",
+      pins: "4 straight-down pins: V (D10 3.3V)  •  G (GND)  •  C (SCL / D5)  •  D (SDA / D4)  •  5th hole: EMPTY" },
+    { id: "mpu", title: "MPU-6050 — 6-Axis Motion Sensor", badge: "Accel + Gyro • I²C 0x68",
+      body: "Detects tilting, shaking, and orientation for Shake Wake, Tilt Scroll, and games like Roll Ball! It spans the full width of all 8 pins (hovering over the Cereal Port header area and slightly overlapping the compass) with its pins going straight down into the PCB.",
+      pins: "V (D10 3.3V)  •  G (GND)  •  C (SCL / D5)  •  D (SDA / D4)  •  AD0 → GND (sets address 0x68)  •  XD/XC/IN unused" },
+    { id: "gps", title: "ATGM336H — Vertical GPS Module", badge: "Satellite Tracker",
+      body: "Slim rectangle mounted vertically flush with the right edge of the PCB, right next to the compass. Its 90° bend points toward USB-C, and a thin coax cable carries satellite signals up to the antenna block at the top wall.",
+      pins: "V (Q2 Switched 3.3V)  •  G (GND)  •  TX → D7 (GPS_RX_PIN)  •  RX ← D6 (GPS_TX_PIN)" },
+    { id: "antenna", title: "GPS Ceramic Antenna Block", badge: "Top Inner Wall Mount",
+      body: "Fixed against the very top inner wall of BMO's shell so it has the clearest possible view of the sky for fast satellite locks on hikes and bike rides!",
+      pins: "Connected via thin shielded coax cable to the ATGM336H GPS module" },
+    { id: "j_sw", title: "J_SW — Right Front Button", badge: "Momentary Switch • D1",
+      body: "Connects to the right front momentary button inside the blue bezel. Pressing it pulls D1 to GND—used for cycling pages, waking BMO, and playing games!",
+      pins: "Square pad: D1 (RIGHT_BUTTON_PIN)  •  Round pad: GND" },
+    { id: "j_btn", title: "J_BTN — Left Front Button", badge: "Momentary Switch • D8",
+      body: "Connects to the left front momentary button. Pressing it pulls D8 to GND—used for menu actions, game controls, and dual-button shortcuts like opening Options or restarting.",
+      pins: "Square pad: D8 (LEFT_BUTTON_PIN)  •  Round pad: GND" }
+  ];
+
+  const byId = Object.fromEntries(PARTS.map(p => [p.id, p]));
+  let currentIdx = -1;
+
+  const bubble = document.getElementById("pcbBubble");
+  const titleEl = document.getElementById("pcbBubbleTitle");
+  const badgeEl = document.getElementById("pcbBubbleBadge");
+  const bodyEl = document.getElementById("pcbBubbleBody");
+  const pinsEl = document.getElementById("pcbBubblePins");
+  const counterEl = document.getElementById("pcbCounter");
+  const boardWrap = document.getElementById("pcbBoardWrap");
+
+  function selectPart(id, shouldScroll) {
+    const idx = PARTS.findIndex(p => p.id === id);
+    if (idx < 0) return;
+    currentIdx = idx;
+    const part = PARTS[idx];
+
+    document.querySelectorAll(".pcb-part").forEach(el => {
+      el.classList.toggle("pcb-active", el.getAttribute("data-part") === id);
+    });
+    document.querySelectorAll(".pcb-idx-btn").forEach(el => {
+      el.classList.toggle("active", el.getAttribute("data-part") === id);
+    });
+
+    titleEl.textContent = part.title;
+    badgeEl.textContent = part.badge;
+    bodyEl.textContent = part.body;
+    pinsEl.textContent = "Pins: " + part.pins;
+    counterEl.textContent = (idx + 1) + " / " + PARTS.length;
+    bubble.classList.add("visible");
+
+    if (shouldScroll && boardWrap) {
+      boardWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  document.querySelectorAll(".pcb-part").forEach(el => {
+    el.addEventListener("click", () => selectPart(el.getAttribute("data-part"), false));
+  });
+  document.querySelectorAll(".pcb-idx-btn").forEach(el => {
+    el.addEventListener("click", () => selectPart(el.getAttribute("data-part"), true));
+  });
+  document.getElementById("pcbPrevBtn").addEventListener("click", () => {
+    const next = (currentIdx <= 0) ? PARTS.length - 1 : currentIdx - 1;
+    selectPart(PARTS[next].id, false);
+  });
+  document.getElementById("pcbNextBtn").addEventListener("click", () => {
+    const next = (currentIdx < 0 || currentIdx >= PARTS.length - 1) ? 0 : currentIdx + 1;
+    selectPart(PARTS[next].id, false);
+  });
+  document.getElementById("pcbCloseBtn").addEventListener("click", () => {
+    bubble.classList.remove("visible");
+    document.querySelectorAll(".pcb-part").forEach(el => el.classList.remove("pcb-active"));
+    document.querySelectorAll(".pcb-idx-btn").forEach(el => el.classList.remove("active"));
+    currentIdx = -1;
+  });
+})();
 </script>
 </body>
 </html>
