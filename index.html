@@ -669,6 +669,7 @@
     <a class="tab-pill" href="#compass">Compass &amp; Nav</a>
     <a class="tab-pill" href="#walk">GetMeBack &amp; Walk</a>
     <a class="tab-pill" href="#emojis">Emojis &amp; Beacons</a>
+    <a class="tab-pill" href="#message-portal">💌 Message Portal</a>
     <a class="tab-pill" href="#cereal-port">🥣 Cereal Port</a>
     <a class="tab-pill" href="#sensor-baro">🌬️ Barometer</a>
     <a class="tab-pill" href="#sensor-temp">🌡️ Temp &amp; Hum</a>
@@ -1087,6 +1088,111 @@
   </section>
 
   <!-- Section 8: THE CEREAL PORT (Aux I2C Audio Jack) -->
+  <!-- Section 7B: Live Message Portal & Real-World Cloud Infrastructure -->
+  <section class="manual-sec highlight-coral" id="message-portal" data-keywords="message portal send messages screen domestic waterfall vigilant fiesta map emojis cloud iot infrastructure appliances apps games">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:linear-gradient(135deg,#f76707,#e8590c);">💌</div>
+      <div>
+        <h2>7B. Live Message Portal &amp; How the Cloud Works</h2>
+        <p class="sec-sub">The web app that beams messages straight to BMO's screen—and how the exact same tech runs the modern world</p>
+      </div>
+    </div>
+
+    <div class="callout info" style="margin-bottom:16px;">
+      <div class="callout-icon">📡</div>
+      <div>
+        <strong>Heads up, Evan — use this link to send messages to BMO!</strong><br>
+        The link below (<strong><code>domestic-waterfall</code></strong>) is the full portal that actually <strong>sends messages straight onto your BMO's OLED screen</strong> over Wi-Fi. The other map link (<strong><code>vigilant-fiesta</code></strong>) still shows the <strong>map and emojis</strong>, but it does <em>not</em> have the ability to send messages to the device screen.
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px;">
+      <a class="btn btn-coral" href="https://otwcreations.github.io/domestic-waterfall/" target="_blank" rel="noopener noreferrer">💌 Open BMO Message Portal ↗</a>
+      <a class="btn btn-navy" href="https://otwcreations.github.io/vigilant-fiesta" target="_blank" rel="noopener noreferrer" style="opacity:0.88;">🗺️ Map &amp; Emojis Only (No Screen Messages) ↗</a>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:18px;">
+      <table>
+        <thead>
+          <tr><th>Web App Link</th><th>Map &amp; Emojis?</th><th>Sends Messages to BMO Screen?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><a href="https://otwcreations.github.io/domestic-waterfall/" target="_blank" rel="noopener noreferrer">otwcreations.github.io/domestic-waterfall</a></strong></td>
+            <td>✅ Yes</td>
+            <td><strong>✅ Yes — sends live messages to BMO</strong></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://otwcreations.github.io/vigilant-fiesta" target="_blank" rel="noopener noreferrer">otwcreations.github.io/vigilant-fiesta</a></strong></td>
+            <td>✅ Yes</td>
+            <td>❌ No (map &amp; emojis only)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:18px 0 8px;color:var(--bmo-navy);font-size:1.05rem;">How a Message Travels From a Web Page to BMO's Screen</h3>
+    <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;overflow-x:auto;margin-bottom:18px;">
+      <svg viewBox="0 0 760 150" width="100%" style="max-width:760px;display:block;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;" role="img" aria-label="Cloud messaging flow from phone browser to BMO OLED screen">
+        <defs>
+          <marker id="msgArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0c8599"/>
+          </marker>
+        </defs>
+        <!-- Node 1: Browser -->
+        <rect x="14" y="34" width="142" height="80" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="85" y="64" text-anchor="middle" font-size="20">📱</text>
+        <text x="85" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">Phone / Computer</text>
+        <text x="85" y="99" text-anchor="middle" font-size="9" fill="#0369a1">You type a message</text>
+        <!-- Arrow 1 -->
+        <line x1="156" y1="74" x2="198" y2="74" stroke="#0c8599" stroke-width="2.5" marker-end="url(#msgArr)"/>
+        <!-- Node 2: Web App -->
+        <rect x="206" y="34" width="150" height="80" rx="12" fill="#fff4e6" stroke="#f76707" stroke-width="2"/>
+        <text x="281" y="64" text-anchor="middle" font-size="20">☁️</text>
+        <text x="281" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Cloud Web App</text>
+        <text x="281" y="99" text-anchor="middle" font-size="9" fill="#c2410c">domestic-waterfall</text>
+        <!-- Arrow 2 -->
+        <line x1="356" y1="74" x2="398" y2="74" stroke="#0c8599" stroke-width="2.5" marker-end="url(#msgArr)"/>
+        <!-- Node 3: Wi-Fi -->
+        <rect x="406" y="34" width="144" height="80" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="478" y="64" text-anchor="middle" font-size="20">📶</text>
+        <text x="478" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">Wi-Fi / Internet</text>
+        <text x="478" y="99" text-anchor="middle" font-size="9" fill="#6d28d9">Secure data packet</text>
+        <!-- Arrow 3 -->
+        <line x1="550" y1="74" x2="592" y2="74" stroke="#0c8599" stroke-width="2.5" marker-end="url(#msgArr)"/>
+        <!-- Node 4: BMO -->
+        <rect x="600" y="34" width="146" height="80" rx="12" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+        <text x="673" y="64" text-anchor="middle" font-size="20">🤖</text>
+        <text x="673" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1b5e20">BMO's Screen</text>
+        <text x="673" y="99" text-anchor="middle" font-size="9" fill="#2b8a3e">ESP32-C6 displays it!</text>
+      </svg>
+    </div>
+
+    <h3 style="margin:18px 0 8px;color:var(--bmo-navy);font-size:1.05rem;">Why This Matters: Real-Life Infrastructure You Use Every Day</h3>
+    <p style="font-size:0.92rem;color:var(--bmo-muted);margin:0 0 12px;">
+      What's cool is that this isn't just a toy trick—your BMO's message link uses the <strong>exact same blueprint</strong> that powers the biggest systems on Earth:
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+      <div style="background:#f0fdfb;border:1.5px solid #99e9f2;border-radius:12px;padding:12px;">
+        <div style="font-size:1.2rem;margin-bottom:4px;">🏠 <strong>Everyday Smart Appliances</strong></div>
+        <p style="font-size:0.86rem;color:#334155;margin:0;line-height:1.45;">Smart thermostats, video doorbells, smart plugs, and Wi-Fi garage openers all sit on a tiny chip like the ESP32-C6—waiting for commands from a cloud app on your phone.</p>
+      </div>
+      <div style="background:#fff4e6;border:1.5px solid #ffd8a8;border-radius:12px;padding:12px;">
+        <div style="font-size:1.2rem;margin-bottom:4px;">💬 <strong>Cloud-Based Apps</strong></div>
+        <p style="font-size:0.86rem;color:#334155;margin:0;line-height:1.45;">When you send a text in Discord, save a doc, or check live traffic, your phone isn't wired straight to your friend's phone—it talks to a cloud server that relays updates instantly.</p>
+      </div>
+      <div style="background:#f3f0ff;border:1.5px solid #d0bfff;border-radius:12px;padding:12px;">
+        <div style="font-size:1.2rem;margin-bottom:4px;">🎮 <strong>Online &amp; Multiplayer Games</strong></div>
+        <p style="font-size:0.86rem;color:#334155;margin:0;line-height:1.45;">Every multiplayer game uses cloud servers to pass tiny messages back and forth—positions, scores, and events—so everyone sees the same world stay in sync in real time.</p>
+      </div>
+      <div style="background:#ebfbee;border:1.5px solid #b2f2bb;border-radius:12px;padding:12px;">
+        <div style="font-size:1.2rem;margin-bottom:4px;">🌆 <strong>Real-World Infrastructure</strong></div>
+        <p style="font-size:0.86rem;color:#334155;margin:0;line-height:1.45;">Remote weather stations, power-grid monitors, smart traffic lights, and GPS delivery trackers all run on this same sensor &rarr; cloud &rarr; screen loop—just like your BMO!</p>
+      </div>
+    </div>
+  </section>
+
   <section class="manual-sec highlight-purple" id="cereal-port" data-keywords="cereal port serial audio jack i2c trrs pinout male female ground voltage data clock barometer temp">
     <div class="sec-header">
       <div class="sec-icon" style="background:linear-gradient(135deg,#845ef7,#5f3dc4);">🥣</div>
@@ -2146,11 +2252,11 @@
     <p style="margin-top:0; font-size:0.96rem;">If you ever need to re-flash, back up, or inspect the custom code running inside Evan's BMO (or program a brand-new 4-pin I²C sensor for the Cereal Port!), here is the official Google Drive link to <strong><code>BMO_Evans.ino</code></strong>:</p>
 
     <div style="margin:14px 0 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-      <a class="btn btn-navy" href="https://drive.google.com/file/d/1wwst7BtXEcYKzragKR5-sb6yaOUwY7Qg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">📥 Open BMO_Evans.ino on Google Drive ↗</a>
+      <a class="btn btn-navy" href="https://drive.google.com/drive/folders/1sGBAvzcG4fvUnkC_FoUgfqcvYn0rXnDU?usp=drive_link" target="_blank" rel="noopener noreferrer">📥 Open BMO Firmware Folder on Google Drive ↗</a>
     </div>
 
     <div class="code-box">
-      <span id="driveLinkText">https://drive.google.com/file/d/1wwst7BtXEcYKzragKR5-sb6yaOUwY7Qg/view?usp=drivesdk</span>
+      <span id="driveLinkText">https://drive.google.com/drive/folders/1sGBAvzcG4fvUnkC_FoUgfqcvYn0rXnDU?usp=drive_link</span>
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="copy-toast" id="copyToast">✓ Copied!</span>
         <button class="btn btn-teal" type="button" style="padding:7px 14px; font-size:0.82rem;" onclick="copyDriveLink()">Copy Link Code</button>
